@@ -1,6 +1,8 @@
 # Self-Consistent-Time-Travel-Game
 It's the Time Turner from Harry Potter, turned into a game.
 
+Heavily inspired by [Chronoportals](https://chronoportals.com/). Super cool game, go check it out! (It was made with Claude though, for those that care)
+
 Made for Terra week #9!
 
 Made with Godot C#
