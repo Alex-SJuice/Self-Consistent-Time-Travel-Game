@@ -30,6 +30,7 @@ For Ship #1,
  - player position desync detection
  	- the game records both the player's position and inputs
  	- when replayed, the inputs are used on a simulated player, and if the recorded position and simulated position mismatch, a desync is detected and the level resets
+ 	
 Not a game yet, but it's a proof of concept for the main mechanic. Now that I can record the player's movement, the next steps will be to add objects and interactibles and track those to.
 
 Then I can actually build a game around the core system!
