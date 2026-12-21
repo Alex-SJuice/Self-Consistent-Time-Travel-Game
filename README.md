@@ -1,2 +1,49 @@
 # Self-Consistent-Time-Travel-Game
-Harry Potter time-turner type stuff
+It's the Time Turner from Harry Potter, turned into a game.
+
+Made for Terra week #9!
+
+![preview](devlog_pics/2026-12-20_2.png)
+[*!LATEST RELEASE!*](https://github.com/Alex-SJuice/Self-Consistent-Time-Travel-Game/releases/tag/v0.0.1) 
+
+## Brief(ish) Explanation of the core game mechanic
+This game is a 3D, first person, puzzle platformer where you need to make the past come true in the present
+
+What?
+
+Self consistent time travel is a version of time travel where anything that happens because of a future actor in the past, happens in the past. For example, if you travel back into the past and steal move the books on your shelf, you would have seen the books in the new position before you traveled back. Inversely, if someone throws a rock and breaks a vase, there's a chance that it was you from the future who threw that rock, and you will later throw that rock at your past self in your future.
+
+So the game loop consists of
+1. Enter a puzzle chamber and complete whatever puzzle is in there
+2. Enter the same chamber a few seconds before your past self entered it
+3. move objects, hit buttons, generally set the level to how you found it when you first entered
+	- Beware! you may have to set things up and move objects while your past self is actively solving the puzzle!
+	- You also need to make sure that your past self sees everything exactly how you saw it; Even if the chamber is solvable, if the key is to the right instead of the left, you changed the past!
+4. Repeat
+
+## Features
+
+For Ship #1,
+ - functional prototype of player movement recording
+ - player position desync detection
+ 	- the game records both the player's position and inputs
+ 	- when replayed, the inputs are used on a simulated player, and if the recorded position and simulated position mismatch, a desync is detected and the level resets
+
+## How to Use
+### Controls
+ - Aim camera with mouse
+ - WASD to move player
+ - Space to jump
+ - ESC to pause and release mouse
+ - J and L to cycle through recordings (You can have multiple recordings and replay several at the same time!)
+ - I to start recording
+ - K to stop recording
+ - O to replay currently selected recording ***Warning: If a desync occurs, the level will reset!***
+
+### Windows
+- Download the executable and run it
+
+### Linux & Mac
+- Install Rust
+- Download the source code
+- build it with 'cargo run' or 'cargo run --release' for better performance

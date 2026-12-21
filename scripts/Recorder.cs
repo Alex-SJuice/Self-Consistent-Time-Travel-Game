@@ -5,65 +5,79 @@ using System.Collections.Generic;
 public partial class Recorder : Node
 {
 	public static Recorder Instance { get; private set; }
+	private static DesyncChecker _desyncChecker;
 
 	private static List<Recording> _recordings;
 	private static Recording _currentRecording;
 	public static bool IsLive = false;
 	public static bool IsRecording = false;
 
-	public static bool PlayingBack = false;
-
 	private static Player player;
-	private static PackedScene PlayerScene = GD.Load<PackedScene>("res://scenes/player.tscn");
-	private static Player playbackPlayer;
-	private static Camera3D otherCamera;
+
+	public static List<int> CurrentReplays;	
+	private static List<PastPlayer> _playbackPlayers;
+	private static PackedScene PlayerScene = GD.Load<PackedScene>("res://scenes/past_player.tscn");
+
+	private static int selected = 0;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_recordings = new List<Recording>();
+		CurrentReplays = new List<int>();
+		_playbackPlayers = new List<PastPlayer>();
 		ProcessPriority = 100;
-		player = GetNode<Player>("/root/Node3D/Player");
-		otherCamera = GetNode<Camera3D>("/root/Node3D/Camera3D");
+		_desyncChecker = GetNode<DesyncChecker>("/root/DesyncChecker");
 		Instance = this;
+
+		_desyncChecker.PlayerDesync += () => {
+			_recordings = new List<Recording>();
+			CurrentReplays = new List<int>();
+			_playbackPlayers = new List<PastPlayer>();
+		};
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+	public override void _Process(double delta) 
 	{
-		if (PlayingBack) {
-			var frame = _recordings[0].GetNextFrame();
-			playbackPlayer.RecievePlaybackFrame(frame.PlayerFrame);
-		} else if (IsLive) {
-			_currentRecording.NewFrame(delta);
+		for (int i = 0; i < CurrentReplays.Count; i++) 
+		{
+			if (!_recordings[CurrentReplays[i]].EndOfReplay) 
+			{
+				_playbackPlayers.RemoveAt(i);
+				CurrentReplays.RemoveAt(i);
+				i--;
+			}
 		}
 	}
+
 	public override void _Input(InputEvent @event) 
 	{
 		if (@event is InputEventKey eventKey) 
 		{
 			if (eventKey.IsEcho() || !eventKey.Pressed) { return; }
-			switch (eventKey.PhysicalKeycode) {
-				case Key.U:
+			switch (eventKey.PhysicalKeycode) 
+			{
+				case Key.I:
 					StartNewRecording();
 					GD.Print("Starting recording...");
 					break;
-				case Key.I:
-					PauseRecording();
-					GD.Print("pause");
-					break;
-				case Key.O:
-					UnpauseRecording();
-					GD.Print("unpause");
-					break;
-				case Key.P:
+				case Key.K:
 					EndRecording();
 					GD.Print("Stopped and saved recording");
 					break;
-				case Key.L:
-					PlaybackLatest();
+				case Key.O:
+					Playback(selected);
 					break;
-
+				case Key.J:
+					selected--;
+					if (selected < 0) { selected = 0; }
+					GD.Print(selected);
+					break;
+				case Key.L:
+					selected++;
+					if (selected >= _recordings.Count) { selected = _recordings.Count - 1; }
+					GD.Print(selected);
+					break;
 			}
 		}
 	}
@@ -74,30 +88,22 @@ public partial class Recorder : Node
 		IsLive = true;
 		IsRecording = true;
 	}
-	public static void PauseRecording() 
-	{
-		IsLive = false;
-	}
-	public static void UnpauseRecording() 
-	{
-		if (_currentRecording is null) { return; }
-		IsLive = true;
-	}
 	public static void EndRecording() 
 	{
-		_currentRecording.StopRecording();
+		if (!IsRecording) { return; }
 		_recordings.Add(_currentRecording);
 		IsLive = false;
 		IsRecording = false;
 	}
 
-	public static void PlaybackLatest() {
-		PlayingBack = true;
-		playbackPlayer = PlayerScene.Instantiate<Player>();
-		playbackPlayer.Name = "replay";
+	public static void Playback(int replay) 
+	{
+		if (_recordings.Count == 0) { return; }
+		PastPlayer playbackPlayer = PlayerScene.Instantiate<PastPlayer>();
         Instance.GetTree().CurrentScene.AddChild(playbackPlayer);
-		playbackPlayer.GlobalTransform = _recordings[0].BeginPlayback();
-		otherCamera.MakeCurrent();
+        playbackPlayer.RecieveRecording(_recordings[replay]);
+        _playbackPlayers.Add(playbackPlayer);
+        CurrentReplays.Add(replay);
 	}
 
 	public static void AddPlayerFrame(DataFrame frame) 
@@ -105,9 +111,14 @@ public partial class Recorder : Node
 		if (!IsLive) { return; }
 		_currentRecording.AddPlayerFrame(frame);
 	}
-	public static void AddObjectData(Data data) 
+	public static void AddObjectFrame(SceneFrame frame) 
 	{
 		if (!IsLive) { return; }
-		_currentRecording.AddObjectData(data);
+		_currentRecording.AddObjectFrame(frame);
+	}
+
+	public static void RegisterPlayer(Player newPlayer) 
+	{
+		player = newPlayer;
 	}
 }

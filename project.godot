@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GlobalState="*uid://ck3luqwepx0vv"
 Recorder="*uid://b8fq6j1ddgdfs"
+DesyncChecker="*uid://dbuybkmmstj2b"
 
 [display]
 

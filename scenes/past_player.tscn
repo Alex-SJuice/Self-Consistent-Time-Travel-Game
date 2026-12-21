@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cpomhg2u5dc8f"]
+
+[ext_resource type="Script" uid="uid://i2y4icp3ho1n" path="res://PastPlayer.cs" id="1_6ynsg"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_s0cll"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6ynsg"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1922249171]
+process_mode = 1
+script = ExtResource("1_6ynsg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=522629579]
+mesh = SubResource("CapsuleMesh_s0cll")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1538032076]
+shape = SubResource("CapsuleShape3D_6ynsg")
+
+[node name="Neck" type="Node3D" parent="." unique_id=894727627]
+
+[node name="Camera3D" type="Camera3D" parent="Neck" unique_id=817275880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5882778, 0)

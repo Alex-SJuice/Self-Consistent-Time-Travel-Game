@@ -17,16 +17,27 @@ public class PlayerData : Data
 	public Vector2 InputDirection { get; }
 	public Basis ViewDirection { get; }			// Assuming camera frustum is constant
 
-	public PlayerData (bool jump, Vector2 inputDirection, Basis viewDirection) 
+	public Transform3D Position { get; }
+	public double PositionError { get; }
+
+	public PlayerData (bool jump, Vector2 inputDirection, Basis viewDirection, Transform3D position, double epsilon = 0.01) 
 	{
 		Jump = jump;
 		InputDirection = inputDirection;
 		ViewDirection = viewDirection;
 		Type = DataType.PLAYER_DATA;
+		Position = position;
+		PositionError = epsilon;
+	}
+
+	public bool ComparePosition(Transform3D otherPosition) 
+	{
+		return otherPosition.Origin.DistanceTo(Position.Origin) < PositionError;
 	}
 }
 
 public enum DataType 
 {
 	PLAYER_DATA,
+	BOX,
 }

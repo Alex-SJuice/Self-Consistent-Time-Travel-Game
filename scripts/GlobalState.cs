@@ -5,6 +5,7 @@ public partial class GlobalState : Node
 {
 	public static bool Escaped = false;
 	public static bool Change = false;
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -24,11 +25,9 @@ public partial class GlobalState : Node
 			if (Escaped) {
 				Input.SetMouseMode(Input.MouseModeEnum.Visible);
 				GetTree().Paused = true;
-				Recorder.PauseRecording();
 			} else {
 				Input.SetMouseMode(Input.MouseModeEnum.Captured);
 				GetTree().Paused = false;
-				Recorder.UnpauseRecording();
 			}
 			Change = true;
 		} else {
