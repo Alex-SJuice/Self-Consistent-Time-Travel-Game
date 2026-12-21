@@ -47,7 +47,7 @@ Then I can actually build a game around the core system!
  - O to replay currently selected recording ***Warning: If a desync occurs, the level will reset!***
 
 ### Windows
-- Download the executable and run it
+- Download both the exe and console.exe for your architecture of choice, and then run the console.exe
 - There will be a console as well which tells you what's happening
 - It takes a few seconds to load btw
 
