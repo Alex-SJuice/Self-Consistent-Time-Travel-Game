@@ -3,6 +3,8 @@ It's the Time Turner from Harry Potter, turned into a game.
 
 Made for Terra week #9!
 
+Made with Godot C#
+
 ![preview](devlog_pics/2026-12-20_2.png)
 [*!LATEST RELEASE!*](https://github.com/Alex-SJuice/Self-Consistent-Time-Travel-Game/releases/tag/v0.0.1) 
 
@@ -28,6 +30,9 @@ For Ship #1,
  - player position desync detection
  	- the game records both the player's position and inputs
  	- when replayed, the inputs are used on a simulated player, and if the recorded position and simulated position mismatch, a desync is detected and the level resets
+Not a game yet, but it's a proof of concept for the main mechanic. Now that I can record the player's movement, the next steps will be to add objects and interactibles and track those to.
+
+Then I can actually build a game around the core system!
 
 ## How to Use
 ### Controls
@@ -42,8 +47,13 @@ For Ship #1,
 
 ### Windows
 - Download the executable and run it
+- There will be a console as well which tells you what's happening
+- It takes a few seconds to load btw
 
-### Linux & Mac
-- Install Rust
-- Download the source code
-- build it with 'cargo run' or 'cargo run --release' for better performance
+### Linux
+- Download the program and run it
+- Not sure if this one comes with a console, so uh, sorry.
+
+### Mac
+- No Mac support yet :(
+- I'll figure out the gatekeeper stuff at some point
