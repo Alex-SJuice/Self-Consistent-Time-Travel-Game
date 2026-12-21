@@ -44,7 +44,9 @@ Then I can actually build a game around the core system!
  - J and L to cycle through recordings (You can have multiple recordings and replay several at the same time!)
  - I to start recording
  - K to stop recording
- - O to replay currently selected recording ***Warning: If a desync occurs, the level will reset!***
+ - O to replay currently selected recording 
+
+***Warning: If a desync occurs, the level will reset!***
 
 ### Windows
 - Download the zip for your architecture of choice, unzip it, and then run the console.exe
