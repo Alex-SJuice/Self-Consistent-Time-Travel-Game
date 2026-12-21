@@ -11,6 +11,8 @@ Made with Godot C#
 ## Brief(ish) Explanation of the core game mechanic
 This game is a 3D, first person, puzzle platformer where you need to make the past come true in the present
 
+Said differently, your goal is to beat a puzzle and then satisfy the [Novikov self-consistency principle](https://en.wikipedia.org/wiki/Novikov_self-consistency_principle) for said puzzle
+
 What?
 
 Self consistent time travel is a version of time travel where anything that happens because of a future actor in the past, happens in the past. For example, if you travel back into the past and steal move the books on your shelf, you would have seen the books in the new position before you traveled back. Inversely, if someone throws a rock and breaks a vase, there's a chance that it was you from the future who threw that rock, and you will later throw that rock at your past self in your future.
