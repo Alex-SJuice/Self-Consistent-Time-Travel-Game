@@ -15,7 +15,7 @@ Said differently, your goal is to beat a puzzle and then satisfy the [Novikov se
 
 What?
 
-Self consistent time travel is a version of time travel where anything that happens because of a future actor in the past, must have happened in the time-traveller's past. For example, if you travel back into the past and steal move the books on your shelf, you would have seen the books in the new position before you traveled back. Inversely, if someone throws a rock and breaks a vase, there's a chance that it was you from the future who threw that rock, and you will later throw that rock at your past self in your future.
+Self consistent time travel is a version of time travel where anything that happens because of a future actor in the past, must have happened in the time-traveller's past. For example, if you travel back into the past and move the books on your shelf, you would have seen the books in the new position before you traveled back. Inversely, if someone throws a rock and breaks a vase next to you, there's a chance that it was you from the future who threw that rock, and you will later throw that rock at the vase in your future.
 
 So the game loop consists of
 1. Enter a puzzle chamber and complete whatever puzzle is in there
