@@ -53,6 +53,7 @@ Then I can actually build a game around the core system!
 ### Linux
 - Download the program and run it
 - Not sure if this one comes with a console, so uh, sorry.
+- I mean you run it in a console, so it should be fine
 
 ### Mac
 - No Mac support yet :(
