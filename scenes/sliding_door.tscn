@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://cetwrp003ntye"]
+
+[ext_resource type="Script" uid="uid://dqupd1lix0i45" path="res://scripts/SlidingDoor.cs" id="1_l4ux2"]
+[ext_resource type="Material" uid="uid://cluh0xtijqg62" path="res://materials/metal1.tres" id="2_3by0i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l4ux2"]
+size = Vector3(1.5, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3by0i"]
+material = ExtResource("2_3by0i")
+size = Vector3(1.5, 3, 0.2)
+
+[sub_resource type="Animation" id="Animation_vjn6n"]
+resource_name = "Close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Right:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.75, 0, 0), Vector3(-0.75, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Left:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1.75, 0, 0), Vector3(0.75, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ivgr4"]
+resource_name = "Open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Left:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.75, 0, 0), Vector3(1.75, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Right:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.75, 0, 0), Vector3(-1.75, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_v0ty3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Left:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.75, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Right:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.75, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_06hqn"]
+_data = {
+&"Close": SubResource("Animation_vjn6n"),
+&"Open": SubResource("Animation_ivgr4"),
+&"RESET": SubResource("Animation_v0ty3")
+}
+
+[node name="Sliding Door" type="Node3D" unique_id=1534800735 node_paths=PackedStringArray("AnimationPlayer")]
+script = ExtResource("1_l4ux2")
+AnimationPlayer = NodePath("AnimationPlayer")
+
+[node name="Left" type="StaticBody3D" parent="." unique_id=566393584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Left" unique_id=1852721817]
+shape = SubResource("BoxShape3D_l4ux2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Left" unique_id=1991324993]
+material_override = ExtResource("2_3by0i")
+mesh = SubResource("BoxMesh_3by0i")
+
+[node name="Right" type="StaticBody3D" parent="." unique_id=1033939150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Right" unique_id=46781865]
+shape = SubResource("BoxShape3D_l4ux2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Right" unique_id=1559398284]
+material_override = ExtResource("2_3by0i")
+mesh = SubResource("BoxMesh_3by0i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=881885648]
+libraries/ = SubResource("AnimationLibrary_06hqn")

@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://qpwvcb8rhgs7"]
+
+[ext_resource type="Script" uid="uid://db5x7idbh1jtc" path="res://scripts/Switch.cs" id="1_1i7pn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ew8i5"]
+size = Vector3(1, 1, 0.30859375)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1i7pn"]
+size = Vector3(1, 1, 0.30859375)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e08h5"]
+size = Vector3(0.25878906, 0.6800537, 0.19433594)
+
+[sub_resource type="Animation" id="Animation_nnoiq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Switch/MeshInstance3D2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.2617994, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4m6b1"]
+resource_name = "TurnOff"
+length = 0.06666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Switch/MeshInstance3D2:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.2617994, 0, 0), Vector3(0.2617994, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w78pk"]
+resource_name = "TurnOn"
+length = 0.06666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Switch/MeshInstance3D2:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.2617994, 0, 0), Vector3(-0.2617994, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ny1gh"]
+_data = {
+&"RESET": SubResource("Animation_nnoiq"),
+&"TurnOff": SubResource("Animation_4m6b1"),
+&"TurnOn": SubResource("Animation_w78pk")
+}
+
+[node name="Switch" type="StaticBody3D" unique_id=430377392 node_paths=PackedStringArray("AnimationPlayer")]
+script = ExtResource("1_1i7pn")
+AnimationPlayer = NodePath("AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=346945989]
+shape = SubResource("BoxShape3D_ew8i5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=137824102]
+mesh = SubResource("BoxMesh_1i7pn")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1583918981]
+transform = Transform3D(1, 0, 0, 0, 0.9659257, -0.258819, 0, 0.258819, 0.9659257, 0, 0, -0.1529122)
+mesh = SubResource("BoxMesh_e08h5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=537760199]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ny1gh")
+
+[node name="Switch" type="Node3D" parent="." unique_id=945902362]

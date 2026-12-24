@@ -6,6 +6,11 @@ public partial class GlobalState : Node
 	public static bool Escaped = false;
 	public static bool Change = false;
 
+	public static int CurrentLevel = 1;
+	public static int TimeFrame = 0; // 0 is present, 1 is past 1, etc
+
+	private static TimeGate _timeGate;
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{

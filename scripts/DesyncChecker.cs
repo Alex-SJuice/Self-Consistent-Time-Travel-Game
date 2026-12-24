@@ -14,7 +14,7 @@ public partial class DesyncChecker : Node
 		this.PlayerDesync += () => 
 		{
 			GD.Print("DESYNC!!");
-			GetTree().ChangeSceneToFile("res://scenes/main.tscn");
+			GetTree().ChangeSceneToFile("res://scenes/level_1_present.tscn");
 		};
 	}
 }

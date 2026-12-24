@@ -9,12 +9,14 @@ public partial class Player : CharacterBody3D
 
 	private Node3D _neck;
 	private Camera3D _head;
+	private RayCast3D _raycast;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_head = GetNode<Camera3D>("Neck/Camera3D");
 		_neck = GetNode<Node3D>("Neck");
+		_raycast = GetNode<RayCast3D>("Neck/Camera3D/RayCast3D");
 		ProcessMode = Node.ProcessModeEnum.Pausable;
 		_head.MakeCurrent();
 		Recorder.RegisterPlayer(this);
@@ -71,6 +73,14 @@ public partial class Player : CharacterBody3D
 			cameraOrientation.X = Mathf.Clamp(cameraOrientation.X, 
 				Mathf.DegToRad(-90f), Mathf.DegToRad(90f));
 			_head.Rotation = cameraOrientation;
+		}
+		if (@event.IsActionPressed("pl_interact") && _raycast.IsColliding())
+		{
+			var objectHit = _raycast.GetCollider();
+			if (objectHit.HasMethod("Interact"))
+			{
+				objectHit.Call("Interact");
+			}
 		}
 	}
 
