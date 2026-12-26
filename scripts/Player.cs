@@ -19,7 +19,7 @@ public partial class Player : CharacterBody3D
 		_raycast = GetNode<RayCast3D>("Neck/Camera3D/RayCast3D");
 		ProcessMode = Node.ProcessModeEnum.Pausable;
 		_head.MakeCurrent();
-		Recorder.RegisterPlayer(this);
+		Recorder.Instance.RegisterPlayer(this);
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -58,7 +58,7 @@ public partial class Player : CharacterBody3D
 		MoveAndSlide();
 
 		PlayerData data = new PlayerData(jumped, inputDir, _head.GlobalTransform.Basis, GlobalTransform, Velocity.Length() / 10.0 + 0.5);
-		Recorder.AddPlayerFrame(new DataFrame(data, delta));
+		Recorder.Instance.AddPlayerFrame(new DataFrame(data, delta));
 
 		_head.GetFrustum();
 	}

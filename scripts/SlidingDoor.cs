@@ -15,10 +15,11 @@ public partial class SlidingDoor : Node3D
 	public override void _Ready()
 	{
 		if (_open) {
-			AnimationPlayer.Play("Open");
+			AnimationPlayer.Play("RESET OPEN");
 		} else {
-			AnimationPlayer.Play("Close");
+			AnimationPlayer.Play("RESET");
 		}
+		if (_input is null) { return; }
 		_input.StateChange += SetState;
 	}
 

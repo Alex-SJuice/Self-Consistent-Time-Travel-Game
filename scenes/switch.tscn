@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://qpwvcb8rhgs7"]
 
 [ext_resource type="Script" uid="uid://db5x7idbh1jtc" path="res://scripts/Switch.cs" id="1_1i7pn"]
+[ext_resource type="Material" uid="uid://cluh0xtijqg62" path="res://materials/metal1.tres" id="2_e08h5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ew8i5"]
 size = Vector3(1, 1, 0.30859375)
@@ -12,6 +13,22 @@ size = Vector3(1, 1, 0.30859375)
 size = Vector3(0.25878906, 0.6800537, 0.19433594)
 
 [sub_resource type="Animation" id="Animation_nnoiq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Switch/MeshInstance3D2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.2617994, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1i7pn"]
+resource_name = "RESET ON"
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -61,6 +78,7 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ny1gh"]
 _data = {
 &"RESET": SubResource("Animation_nnoiq"),
+&"RESET ON": SubResource("Animation_1i7pn"),
 &"TurnOff": SubResource("Animation_4m6b1"),
 &"TurnOn": SubResource("Animation_w78pk")
 }
@@ -76,7 +94,8 @@ shape = SubResource("BoxShape3D_ew8i5")
 mesh = SubResource("BoxMesh_1i7pn")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1583918981]
-transform = Transform3D(1, 0, 0, 0, 0.9659257, -0.258819, 0, 0.258819, 0.9659257, 0, 0, -0.1529122)
+transform = Transform3D(1, 0, 0, 0, 0.96592563, -0.25881898, 0, 0.25881898, 0.96592563, 0, 0, -0.1529122)
+material_override = ExtResource("2_e08h5")
 mesh = SubResource("BoxMesh_e08h5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=537760199]

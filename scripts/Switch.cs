@@ -3,21 +3,22 @@ using System;
 
 public partial class Switch : StaticBody3D
 {
-	[Export]
-	private bool _state = false;
 	private bool _interactible = true;
 	[Export]
 	public AnimationPlayer AnimationPlayer { get; set; }
 
+	[Export]
+	private bool State { get; set; }
 	[Signal]
 	public delegate void StateChangeEventHandler(bool newState);
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		if (_state) {
-			AnimationPlayer.Play("TurnOn");
+		if (State) {
+			AnimationPlayer.Play("RESET ON");
 		} else {
-			AnimationPlayer.Play("TurnOff");
+			AnimationPlayer.Play("RESET");
 		}
 	}
 
@@ -29,9 +30,9 @@ public partial class Switch : StaticBody3D
 	public async void Interact() {
 		if (_interactible) {
 			_interactible = false;
-			_state = !_state;
-			this.EmitSignal(Switch.SignalName.StateChange, _state);
-			if (_state) {
+			State = !State;
+			this.EmitSignal(Switch.SignalName.StateChange, State);
+			if (State) {
 				AnimationPlayer.Play("TurnOn");
 			} else {
 				AnimationPlayer.Play("TurnOff");

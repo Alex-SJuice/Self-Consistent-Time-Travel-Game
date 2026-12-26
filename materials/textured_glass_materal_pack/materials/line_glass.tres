@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://btdcflyergdbw"]
+
+[ext_resource type="Texture2D" uid="uid://cb2wi7r50x6px" path="res://textured_glass_materal_pack/materials/line_normal.png" id="1_wyvm7"]
+
+[resource]
+albedo_color = Color(1, 1, 1, 0)
+roughness = 0.2
+normal_enabled = true
+normal_scale = 0.01
+normal_texture = ExtResource("1_wyvm7")
+refraction_enabled = true
