@@ -81,6 +81,7 @@ public partial class PastPlayer : CharacterBody3D
 		if (!_frame.ComparePosition(GlobalTransform)) 
 		{
 			_desyncChecker.EmitSignal(DesyncChecker.SignalName.PlayerDesync);
+			QueueFree();
 		}
 	}
 

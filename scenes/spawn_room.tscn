@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://6x1dv18fj05m" path="res://scripts/SpawnRoom.cs" id="1_4cpai"]
 [ext_resource type="PackedScene" uid="uid://cetwrp003ntye" path="res://scenes/sliding_door.tscn" id="1_8w3vf"]
+[ext_resource type="PackedScene" uid="uid://e604de7gva5p" path="res://scenes/stopwatch.tscn" id="3_k0awt"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_eky7a"]
 
@@ -179,3 +180,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.177114, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1824077170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1420288, 0)
 shape = SubResource("BoxShape3D_4cpai")
+
+[node name="Stopwatch" parent="." unique_id=1655070540 instance=ExtResource("3_k0awt")]
+transform = Transform3D(-1, 0, -8.742278e-08, 2.4716021e-08, 0.95920295, -0.28271833, 8.3856186e-08, -0.28271833, -0.95920295, 0, 2.710653, 2.2178645)
+
+[node name="Label3D" type="Label3D" parent="." unique_id=110353766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.489, -2.49)
+text = "LEVEL 1"
+font_size = 128

@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;	
 
 public partial class Recorder : Node
 {
@@ -11,8 +12,6 @@ public partial class Recorder : Node
 	private Recording _currentRecording;
 	public bool IsLive = false;
 	public bool IsRecording = false;
-
-	private Player player;
 
 	public List<int> CurrentReplays;	
 	private List<PastPlayer> _playbackPlayers;
@@ -33,20 +32,30 @@ public partial class Recorder : Node
 		Instance = this;
 
 		_desyncChecker = GetNode<DesyncChecker>("/root/DesyncChecker");
-		_desyncChecker.PlayerDesync += () => {
-			_recordings = new List<Recording>();
+		_desyncChecker.PlayerDesync += async () => {
+			EndRecording();
+			_recordings.RemoveAt(_recordings.Count - 1);
 			CurrentReplays = new List<int>();
 			_playbackPlayers = new List<PastPlayer>();
-		};
-		GetTree().SceneChanged += () => {
+			await ToSignal(GetTree(), SceneTree.SignalName.SceneChanged);
 			Playback(0);
 			StartNewRecording();
 		};
-		await ToSignal(GlobalState.Instance, GlobalState.SignalName.TimeGateSet);
-		GlobalState.ActiveTimeGate.TimeTravel += (int timePeriod) => {
-			EndRecording();
+
+		while (TitleScreen.Instance is null) { await Task.Delay(10); }
+		TitleScreen.Instance.GameStart += async () => 
+		{
+			while (GlobalState.CurrentPlayer is null) { await Task.Delay(10); }
+			StartNewRecording();
 		};
-		StartNewRecording();
+
+		await ToSignal(GlobalState.Instance, GlobalState.SignalName.TimeGateSet);
+		GlobalState.ActiveTimeGate.TimeTravel += async (int timePeriod) => {
+			EndRecording();
+			await ToSignal(GetTree(), SceneTree.SignalName.SceneChanged);
+			Playback(0);
+			StartNewRecording();
+		};		
 	}
 
 	public override void _Process(double delta) 
@@ -65,7 +74,7 @@ public partial class Recorder : Node
 
 	public void StartNewRecording() 
 	{
-		_currentRecording = new Recording(player.GlobalTransform);
+		_currentRecording = new Recording(GlobalState.CurrentPlayer.GlobalTransform);
 		IsLive = true;
 		IsRecording = true;
 	}
@@ -79,7 +88,7 @@ public partial class Recorder : Node
 
 	public void Playback(int replay) 
 	{
-		if (_recordings.Count == 0) { return; }
+		if (replay >= _recordings.Count) { return; }
 		PastPlayer playbackPlayer = PlayerScene.Instantiate<PastPlayer>();
         GetTree().CurrentScene.AddChild(playbackPlayer);
         playbackPlayer.RecieveRecording(_recordings[replay]);
@@ -96,10 +105,5 @@ public partial class Recorder : Node
 	{
 		if (!IsLive) { return; }
 		_currentRecording.AddObjectFrame(frame);
-	}
-
-	public void RegisterPlayer(Player newPlayer) 
-	{
-		player = newPlayer;
 	}
 }

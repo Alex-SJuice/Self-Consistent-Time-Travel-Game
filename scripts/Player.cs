@@ -7,9 +7,13 @@ public partial class Player : CharacterBody3D
 	[Export]public float JumpVelocity = 4.5f;
 	[Export]public float CameraSensitivity = 0.005f;
 
+	public static bool TimeTravel = false;
+
 	private Node3D _neck;
 	private Camera3D _head;
 	private RayCast3D _raycast;
+	public AnimationPlayer Flashbang;
+	private Label _label;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -17,9 +21,30 @@ public partial class Player : CharacterBody3D
 		_head = GetNode<Camera3D>("Neck/Camera3D");
 		_neck = GetNode<Node3D>("Neck");
 		_raycast = GetNode<RayCast3D>("Neck/Camera3D/RayCast3D");
+		Flashbang = GetNode<AnimationPlayer>("AnimationPlayer");
+		_label = GetNode<Label>("SubViewportContainer/SubViewport/Label");
+
 		ProcessMode = Node.ProcessModeEnum.Pausable;
 		_head.MakeCurrent();
-		Recorder.Instance.RegisterPlayer(this);
+		GlobalState.Instance.RegisterPlayer(this);
+
+		if (TimeTravel)
+		{
+			DesyncChecker.Instance.PlayerDesync += DesyncFunc;
+			TimeTravel = false;
+			Flashbang.Play("Out of Portal");
+		}
+
+	}
+
+	private void DesyncFunc()
+	{
+		_label.Visible = true;
+	}
+
+	public override void _ExitTree()
+	{
+		DesyncChecker.Instance.PlayerDesync -= DesyncFunc;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -58,7 +83,7 @@ public partial class Player : CharacterBody3D
 		MoveAndSlide();
 
 		PlayerData data = new PlayerData(jumped, inputDir, _head.GlobalTransform.Basis, GlobalTransform, Velocity.Length() / 10.0 + 0.5);
-		Recorder.Instance.AddPlayerFrame(new DataFrame(data, delta));
+		Recorder.Instance.AddPlayerFrame(new DataFrame(data, GlobalState.Instance.CurrentTime));
 
 		_head.GetFrustum();
 	}

@@ -6,16 +6,17 @@ public partial class DesyncChecker : Node
 	[Signal]
 	public delegate void PlayerDesyncEventHandler();
 
-	private GlobalState _globalState;
+	public static DesyncChecker Instance;
 
 	public override void _Ready() 
 	{
-		_globalState = GetNode<GlobalState>("/root/GlobalState");
-		this.PlayerDesync += () => 
+		Instance = this;
+		this.PlayerDesync += async () => 
 		{
 			GD.Print("DESYNC!!");
 			//GetTree().ChangeSceneToFile("res://scenes/level_1_present.tscn");
-			GetTree().Quit();
+			//await ToSignal(GetTree().CreateTimer(3.0f), SceneTreeTimer.SignalName.Timeout);
+			//GetTree().Quit();
 		};
 	}
 }

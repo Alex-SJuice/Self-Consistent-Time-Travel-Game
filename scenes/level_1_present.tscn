@@ -59,7 +59,7 @@ data = PackedVector3Array(-0.5, 1.9066999, 1.566, 0.5, 1.9066999, 1.566, -0.5, -
 [node name="Level1" type="Node3D" unique_id=2075233233]
 
 [node name="CharacterBody3D" parent="." unique_id=1922249171 instance=ExtResource("1_eky7a")]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, -5.4097033, 1.0863186, 9.748818)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.5719185, 1, 9.711)
 
 [node name="floor" type="StaticBody3D" parent="." unique_id=20858850]
 
@@ -187,13 +187,15 @@ transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4
 mesh = SubResource("PlaneMesh_hq28x")
 
 [node name="SpawnRoom" parent="." unique_id=656862013 instance=ExtResource("5_14181")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5719185, 1, 9.711)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.5719185, 1, 9.711)
 Entrance = true
+_frontDoorUsed = true
 
 [node name="SpawnRoom2" parent="." unique_id=1712536840 instance=ExtResource("5_14181")]
 transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 9.577, 1, 1.5)
 EndingPeriod = 1
 _frontDoorUsed = true
+Enabled = false
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=886276169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.576, 1.4066772, 5.569003)

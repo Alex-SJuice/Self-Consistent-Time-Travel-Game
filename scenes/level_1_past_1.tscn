@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cpgqip4qmr7nt" path="res://scenes/time_gate.tscn" id="4_8hp4i"]
 [ext_resource type="PackedScene" uid="uid://du21n5g2kfpn0" path="res://scenes/spawn_room.tscn" id="5_50urn"]
 [ext_resource type="Material" uid="uid://lfd3pqoty2uw" path="res://materials/textured_glass_materal_pack/materials/simple_glass.tres" id="6_hq28x"]
+[ext_resource type="PackedScene" uid="uid://e604de7gva5p" path="res://scenes/stopwatch.tscn" id="7_8hp4i"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_jyhfs"]
 size = Vector2(15, 15)
@@ -201,13 +202,15 @@ transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4
 mesh = SubResource("PlaneMesh_hq28x")
 
 [node name="SpawnRoom" parent="." unique_id=656862013 instance=ExtResource("5_50urn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5719185, 1, 9.711)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.5719185, 1, 9.711)
 Entrance = true
+_frontDoorUsed = true
 
 [node name="SpawnRoom2" parent="." unique_id=1712536840 instance=ExtResource("5_50urn")]
 transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 9.577, 1, 1.5)
 EndingPeriod = 1
 _frontDoorUsed = true
+Level = 2
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=886276169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.576, 1.4066772, 5.569003)
@@ -225,3 +228,6 @@ mesh = SubResource("PlaneMesh_8hp4i")
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1572790862]
 transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 2.743, 1.497, -3.271)
 mesh = SubResource("PlaneMesh_u1kjy")
+
+[node name="Stopwatch" parent="." unique_id=1655070540 instance=ExtResource("7_8hp4i")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.9744446, 2.676, 1.4705086)

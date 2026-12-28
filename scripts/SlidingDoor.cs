@@ -42,4 +42,8 @@ public partial class SlidingDoor : Node3D
 			_interactible = true;
 		}
 	}
+	public bool Busy() 
+	{
+		return !_interactible;
+	}
 }

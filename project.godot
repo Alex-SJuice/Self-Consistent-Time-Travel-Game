@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Self-Consistent-Time-Travel-Game"
-run/main_scene="uid://djgsx4bwd5vfe"
+run/main_scene="uid://bmc3oe27245cu"
 config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 

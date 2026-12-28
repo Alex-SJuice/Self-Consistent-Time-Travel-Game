@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://e604de7gva5p"]
+
+[ext_resource type="Script" uid="uid://c6hxbt55dexqf" path="res://scripts/Stopwatch.cs" id="1_d33h4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_eoifu"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_d33h4"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="Stopwatch" type="Node3D" unique_id=1655070540 node_paths=PackedStringArray("_text")]
+script = ExtResource("1_d33h4")
+_text = NodePath("Label3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1952094295]
+transform = Transform3D(2.0207465, 0, 0, 0, 0.7250564, 0, 0, 0, 0.3779794, 0, 0, 0)
+mesh = SubResource("BoxMesh_eoifu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=141211866]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1939999016]
+shape = SubResource("ConcavePolygonShape3D_d33h4")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1114423667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+text = "00 : 00"
+font_size = 128
