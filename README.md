@@ -1,14 +1,15 @@
-# Self-Consistent-Time-Travel-Game
+# Chrono-Log
 It's the Time Turner from Harry Potter, turned into a game.
 
 Heavily inspired by [Chronoportals](https://chronoportals.com/). Super cool game, go check it out! (It was made with Claude though, for those that care)
 
-Made for Terra week #9!
+Made for Terra week #9 & #10!
 
 Made with Godot C#
 
-![preview](devlog_pics/2026-12-20_2.png)
-[*!LATEST RELEASE!*](https://github.com/Alex-SJuice/Self-Consistent-Time-Travel-Game/releases/tag/v0.0.1) 
+![preview](devlog_pics/2026-12-27_2.png)
+![preview2](devlog_pics/2026-12-27.png)
+[*!LATEST RELEASE!*](https://github.com/Alex-SJuice/Self-Consistent-Time-Travel-Game/releases/tag/v0.0.2) 
 
 ## Brief(ish) Explanation of the core game mechanic
 This game is a 3D, first person, puzzle platformer where you need to make the past come true in the present
@@ -29,7 +30,7 @@ So the game loop consists of
 
 ## Features
 
-### For Ship #1
+### Ship #1
  - functional prototype of player movement recording
  - player position desync detection
  	- the game records both the player's position and inputs
@@ -39,28 +40,28 @@ Not a game yet, but it's a proof of concept for the main mechanic. Now that I ca
 
 Then I can actually build a game around the core system!
 
+### Ship #2
+- Title screen
+- an actual level (only a demo)
+- functioning time travel
+
+A functioning demo for the game! Like most demos however, the code is really bad, so everything is getting rewritten for the actual game.
+The first (and only) level is just a hallway with a door. You need to go through the door to reach the time portal, then travel back to open the door for you past self to beat the level. Very simple, but it introduces the main mechanic well enough.
+
 ## How to Use
 ### Controls
  - Aim camera with mouse
  - WASD to move player
  - Space to jump
  - ESC to pause and release mouse
- - J and L to cycle through recordings (You can have multiple recordings and replay several at the same time!)
- - I to start recording
- - K to stop recording
- - O to replay currently selected recording 
-
-***Warning: If a desync occurs, the level will reset!***
+ - Click to interact with objects like switches
 
 ### Windows
-- Download the zip for your architecture of choice, unzip it, and then run the console.exe
-- There will be a console as well which tells you what's happening
+- Download the zip for your architecture of choice, unzip it, and then run the executable
 - It takes a few seconds to load btw
 
 ### Linux
 - Download the zip, unzip it, and run it
-- Not sure if this one comes with a console, so uh, sorry.
-- I mean you run it in a console, so it should be fine
 
 ### Mac
 - No Mac support yet :(
